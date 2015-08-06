@@ -228,3 +228,35 @@ List of all tasks matching [the filters](#query-params-4).
     }
 ]
 ```
+
+## /task/{id}
+
+### Methods allowed
+* GET
+
+### URL Params
+| param | required | description |
+| --------- | ----------- | -------------- |
+| id | yes | Id of the task |
+
+### Query params
+none
+
+### Result
+Task's data.
+
+### Example
+`curl -X GET http://api-yagcil.rhcloud.com/task/4617044041400320`
+```json
+{
+    "categories": [
+        "User Interface", 
+        "Code"
+    ], 
+    "id": 4617044041400320, 
+    "orgName": "copyleftgames", 
+    "student": "Michal Proszek", 
+    "title": "Sugar: Soy GUI", 
+    "year": 2014
+}
+```
