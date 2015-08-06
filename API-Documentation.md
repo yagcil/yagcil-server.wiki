@@ -12,19 +12,19 @@ This document contains information about usage of yagcil-server API.
 ## / - API Root
 Get links to API endpoints.
 
-##### Methods allowed
+#### Methods allowed
 * GET
 
-##### URL params
+#### URL params
 none
 
-##### Query params
+#### Query params
 none
 
-##### Result
+#### Result
 A dictionary of all available API endpoints.
 
-##### Example
+#### Example
 `curl -X GET http://api-yagcil.rhcloud.com/`
 ```json
 {
