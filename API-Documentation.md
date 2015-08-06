@@ -199,7 +199,7 @@ none
 | offset | int | 0 | no | Offset to be used for infinity loading |
 
 ### Result
-List of all tasks matching [the filters](#Query-params).
+List of all tasks matching [the filters](#query-params-4).
 
 ### Example
 `curl -X GET http://api-yagcil.rhcloud.com/task?org=copyleftgames&year=2014&limit=2&offset=11"`
