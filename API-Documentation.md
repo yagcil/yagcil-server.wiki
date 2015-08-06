@@ -199,6 +199,7 @@ none
 | param | type | default | required | description |
 | --------- | ------ | --------- | ----------- | -------------- |
 | org | string | all tasks | no | Org name to filter the results |
+| student | string | all students | no | Student whose tasks will be returned |
 | year | int | active year (latest) | no | Year of GCI |
 | limit | int | no limit | no | Limit number of tasks to be fetched |
 | offset | int | 0 | no | Offset to be used for infinity loading |
