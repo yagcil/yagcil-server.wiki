@@ -24,6 +24,7 @@ none
 A dictionary of all available API endpoints.
 
 ### Example
+`curl -X GET http://api-yagcil.rhcloud.com/`
 ```json
 {
     "organizationListUrl": "http://api-yagcil.rhcloud.com/organization{?year}", 
@@ -34,3 +35,85 @@ A dictionary of all available API endpoints.
 }
 ```
 
+## /organization
+
+### Methods allowed
+* GET
+
+### URL params
+none
+
+### Query params
+| param | type | default | required | description |
+| -------- |  ------ | --------- | ----------- | -------------- |
+| year    | int     | active year (latest) | no | Year of GCI, eg., 2014, 2011 |
+
+### Result
+A list of all organizations. If year is not set, organizations for active year are returned.
+
+### Example
+`curl -X GET http://api-yagcil.rhcloud.com/organization?year=2014`
+```json
+[
+    {
+        "fullName": "Apertium", 
+        "name": "apertium", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "BRL-CAD", 
+        "name": "brlcad", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "Copyleft Games", 
+        "name": "copyleftgames", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "Drupal", 
+        "name": "drupal", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "FOSSASIA", 
+        "name": "fossasia", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "Haiku", 
+        "name": "haiku", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "KDE", 
+        "name": "kde", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "Mifos Initiative", 
+        "name": "mifos", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "OpenMRS", 
+        "name": "openmrs", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "Sahana Software Foundation", 
+        "name": "sahana", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "Sugar Labs", 
+        "name": "sugarlabs", 
+        "year": 2014
+    }, 
+    {
+        "fullName": "Wikimedia Foundation", 
+        "name": "wikimedia", 
+        "year": 2014
+    }
+]
+```
