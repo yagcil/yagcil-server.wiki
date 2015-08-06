@@ -144,3 +144,40 @@ Organization's data
     "year": 2014
 }
 ```
+
+## /organization/{name}/{year}/rank
+
+### Methods allowed
+* GET
+
+### URL params
+| param | type | required | description |
+| --------- | -------- | --------| ---------------- |
+| name | string | yes | Org's short name, for instance: *sugarlabs* |
+| year | int | yes | The year which was the org in | 
+
+### Query params
+none
+
+### Result
+Ranking for given organization. Use 'all' for the **name** to get ranking for the whole contest.
+
+### Example
+`curl -X GET http://api-yagcil.rhcloud.com/organization/all/2014/rank`
+```json
+[
+    {
+        "student": "Ignacio Rodríguez", 
+        "tasks": 84
+    }, 
+    {
+        "student": "Andromeda Galaxy", 
+        "tasks": 63
+    }, 
+    {
+        "student": "AW", 
+        "tasks": 61
+    }
+    /*...*/
+]
+```
