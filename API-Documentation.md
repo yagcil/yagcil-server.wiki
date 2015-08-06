@@ -117,3 +117,30 @@ A list of all organizations. If year is not set, organizations for active year a
     }
 ]
 ```
+
+## /organization/{name}/{year}
+
+### Methods allowed
+* GET
+
+### URL params
+| param | type | required | description |
+| --------- | -------- | --------| ---------------- |
+| name | string | yes | Org's short name, for instance: *sugarlabs* |
+| year | int | yes | The year which was the org in | 
+
+### Query params
+none
+
+### Result
+Organization's data
+
+### Example
+`curl -X GET http://api-yagcil.rhcloud.com/organization/copyleftgames/2014`
+```json
+{
+    "fullName": "Copyleft Games", 
+    "name": "copyleftgames", 
+    "year": 2014
+}
+```
