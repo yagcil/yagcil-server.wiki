@@ -10,6 +10,7 @@ This document contains information about usage of yagcil-server API.
 * [/task/{id}](#Task-Id) - Get task's data
 
 ## / - API Root
+Get links to API endpoints.
 
 ### Methods allowed
 * GET
@@ -36,6 +37,7 @@ A dictionary of all available API endpoints.
 ```
 
 ## /organization
+List all organizations.
 
 ### Methods allowed
 * GET
@@ -119,6 +121,7 @@ A list of all organizations. If year is not set, organizations for active year a
 ```
 
 ## /organization/{name}/{year}
+Get information about a particular organization.
 
 ### Methods allowed
 * GET
@@ -146,6 +149,7 @@ Organization's data
 ```
 
 ## /organization/{name}/{year}/rank
+Get ranking for a particular organization
 
 ### Methods allowed
 * GET
@@ -183,6 +187,7 @@ Ranking for given organization. Use 'all' for the **name** to get ranking for th
 ```
 
 ## /task
+Get a list of all tasks
 
 ### Methods allowed
 * GET
@@ -230,6 +235,7 @@ List of all tasks matching [the filters](#query-params-4).
 ```
 
 ## /task/{id}
+Get information about a praticular task
 
 ### Methods allowed
 * GET
