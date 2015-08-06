@@ -164,7 +164,7 @@ Ranking for given organization. Use 'all' for the **name** to get ranking for th
 
 ### Example
 `curl -X GET http://api-yagcil.rhcloud.com/organization/all/2014/rank`
-```json
+```js
 [
     {
         "student": "Ignacio Rodríguez", 
