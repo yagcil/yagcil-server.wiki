@@ -3,11 +3,11 @@ This document contains information about usage of yagcil-server API.
 
 ## List of endpoints
 * [/] (#---api-root) - List all available API endpoits
-* [/organization](#Organization) - List all organizations
-* [/organization/{name}/{year}](#Organization-Name-Year) - Get organization's data
-* [/organization/{name}/{year}/rank](#Organization-Name-Year-Rank) - Get ranking for specified organization
-* [/task](#Task) - List all tasks
-* [/task/{id}](#Task-Id) - Get task's data
+* [/organization](#organization) - List all organizations
+* [/organization/{name}/{year}](#organizationnameyear) - Get organization's data
+* [/organization/{name}/{year}/rank](#organizationnameyearrank) - Get ranking for specified organization
+* [/task](#task) - List all tasks
+* [/task/{id}](#taskid) - Get task's data
 
 ## / - API Root
 Get links to API endpoints.
