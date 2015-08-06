@@ -12,19 +12,19 @@ This document contains information about usage of yagcil-server API.
 ## / - API Root
 Get links to API endpoints.
 
-### Methods allowed
+##### Methods allowed
 * GET
 
-### URL params
+##### URL params
 none
 
-### Query params
+##### Query params
 none
 
-### Result
+##### Result
 A dictionary of all available API endpoints.
 
-### Example
+##### Example
 `curl -X GET http://api-yagcil.rhcloud.com/`
 ```json
 {
@@ -39,21 +39,21 @@ A dictionary of all available API endpoints.
 ## /organization
 List all organizations.
 
-### Methods allowed
+#### Methods allowed
 * GET
 
-### URL params
+#### URL params
 none
 
-### Query params
+#### Query params
 | param | type | default | required | description |
 | -------- |  ------ | --------- | ----------- | -------------- |
 | year    | int     | active year (latest) | no | Year of GCI, eg., 2014, 2011 |
 
-### Result
+#### Result
 A list of all organizations. If year is not set, organizations for active year are returned.
 
-### Example
+#### Example
 `curl -X GET http://api-yagcil.rhcloud.com/organization?year=2014`
 ```json
 [
@@ -123,22 +123,22 @@ A list of all organizations. If year is not set, organizations for active year a
 ## /organization/{name}/{year}
 Get information about a particular organization.
 
-### Methods allowed
+#### Methods allowed
 * GET
 
-### URL params
+#### URL params
 | param | type | required | description |
 | --------- | -------- | --------| ---------------- |
 | name | string | yes | Org's short name, for instance: *sugarlabs* |
 | year | int | yes | The year which was the org in | 
 
-### Query params
+#### Query params
 none
 
-### Result
+#### Result
 Organization's data
 
-### Example
+#### Example
 `curl -X GET http://api-yagcil.rhcloud.com/organization/copyleftgames/2014`
 ```json
 {
@@ -151,22 +151,22 @@ Organization's data
 ## /organization/{name}/{year}/rank
 Get ranking for a particular organization
 
-### Methods allowed
+#### Methods allowed
 * GET
 
-### URL params
+#### URL params
 | param | type | required | description |
 | --------- | -------- | --------| ---------------- |
 | name | string | yes | Org's short name, for instance: *sugarlabs* |
 | year | int | yes | The year which was the org in | 
 
-### Query params
+#### Query params
 none
 
-### Result
+#### Result
 Ranking for given organization. Use 'all' for the **name** to get ranking for the whole contest.
 
-### Example
+#### Example
 `curl -X GET http://api-yagcil.rhcloud.com/organization/all/2014/rank`
 ```js
 [
@@ -189,13 +189,13 @@ Ranking for given organization. Use 'all' for the **name** to get ranking for th
 ## /task
 Get a list of all tasks
 
-### Methods allowed
+#### Methods allowed
 * GET
 
-### URL params
+#### URL params
 none
 
-### Query params
+#### Query params
 | param | type | default | required | description |
 | --------- | ------ | --------- | ----------- | -------------- |
 | org | string | all tasks | no | Org name to filter the results |
@@ -203,10 +203,10 @@ none
 | limit | int | no limit | no | Limit number of tasks to be fetched |
 | offset | int | 0 | no | Offset to be used for infinity loading |
 
-### Result
+#### Result
 List of all tasks matching [the filters](#query-params-4).
 
-### Example
+#### Example
 `curl -X GET http://api-yagcil.rhcloud.com/task?org=copyleftgames&year=2014&limit=2&offset=11"`
 ```json
 [
@@ -237,21 +237,21 @@ List of all tasks matching [the filters](#query-params-4).
 ## /task/{id}
 Get information about a praticular task
 
-### Methods allowed
+#### Methods allowed
 * GET
 
-### URL Params
+#### URL Params
 | param | required | description |
 | --------- | ----------- | -------------- |
 | id | yes | Id of the task |
 
-### Query params
+#### Query params
 none
 
-### Result
+#### Result
 Task's data.
 
-### Example
+#### Example
 `curl -X GET http://api-yagcil.rhcloud.com/task/4617044041400320`
 ```json
 {
