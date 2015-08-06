@@ -181,3 +181,50 @@ Ranking for given organization. Use 'all' for the **name** to get ranking for th
     /*...*/
 ]
 ```
+
+## /task
+
+### Methods allowed
+* GET
+
+### URL params
+none
+
+### Query params
+| param | type | default | required | description |
+| --------- | ------ | --------- | ----------- | -------------- |
+| org | string | all tasks | no | Org name to filter the results |
+| year | int | active year (latest) | no | Year of GCI |
+| limit | int | no limit | no | Limit number of tasks to be fetched |
+| offset | int | 0 | no | Offset to be used for infinity loading |
+
+### Result
+List of all tasks matching [the filters](#Query-params).
+
+### Example
+`curl -X GET http://api-yagcil.rhcloud.com/task?org=copyleftgames&year=2014&limit=2&offset=11"`
+```json
+[
+    {
+        "categories": [
+            "User Interface", 
+            "Code"
+        ], 
+        "id": 4617044041400320, 
+        "orgName": "copyleftgames", 
+        "student": "Michal Proszek", 
+        "title": "Sugar: Soy GUI", 
+        "year": 2014
+    }, 
+    {
+        "categories": [
+            "Code"
+        ], 
+        "id": 4617877197946880, 
+        "orgName": "copyleftgames", 
+        "student": "Michal Proszek", 
+        "title": "HGBot: IRC Flood Control", 
+        "year": 2014
+    }
+]
+```
