@@ -37,7 +37,7 @@ A dictionary of all available API endpoints.
 }
 ```
 
-## /config - Get yagcil config
+## /config
 Get yagcil configuration - years and active year
 
 #### Methods allowed
