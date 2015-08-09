@@ -3,6 +3,7 @@ This document contains information about usage of yagcil-server API.
 
 ## List of endpoints
 * [/] (#---api-root) - List all available API endpoits
+* [/config] (#config) - Get yagcil config
 * [/organization](#organization) - List all organizations
 * [/organization/{name}/{year}](#organizationnameyear) - Get organization's data
 * [/organization/{name}/{year}/rank](#organizationnameyearrank) - Get ranking for specified organization
@@ -33,6 +34,34 @@ A dictionary of all available API endpoints.
     "rankUrl": "http://api-yagcil.rhcloud.com/organization/{name}/{year}/rank", 
     "taskListUrl": "http://api-yagcil.rhcloud.com/task{?org,year,limit,offset}", 
     "taskUrl": "http://api-yagcil.rhcloud.com/task/{id}"
+}
+```
+
+## /config - Get yagcil config
+Get yagcil configuration - years and active year
+
+#### Methods allowed
+* GET
+
+#### URL params
+none
+
+#### Query params
+none
+
+#### Result
+Yagcil configuration
+
+#### Example
+`curl -X GET http://api-yagcil.rhcloud.com/config`
+```
+{
+    "activeYear": 2014, 
+    "years": [
+        2014, 
+        2013, 
+        2012
+    ]
 }
 ```
 
