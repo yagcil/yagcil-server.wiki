@@ -188,6 +188,8 @@ A list of all organizations for **every** year.
                 "year": 2014
             }, 
             /*...*/
+},
+/*...*/
 ]
 ```
 
