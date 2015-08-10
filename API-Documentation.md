@@ -5,6 +5,7 @@ This document contains information about usage of yagcil-server API.
 * [/] (#---api-root) - List all available API endpoits
 * [/config] (#config) - Get yagcil config
 * [/organization](#organization) - List all organizations
+* [/organization/all](#organizationall) - List all organizations for **every** year
 * [/organization/{name}/{year}](#organizationnameyear) - Get organization's data
 * [/organization/{name}/{year}/rank](#organizationnameyearrank) - Get ranking for specified organization
 * [/task](#task) - List all tasks
@@ -146,6 +147,47 @@ A list of all organizations. If year is not set, organizations for active year a
         "name": "wikimedia", 
         "year": 2014
     }
+]
+```
+
+## /organization/all
+List all organizations for **every** year.
+
+#### Methods allowed
+* GET
+
+#### URL params
+none
+
+#### Query params
+none
+
+#### Result
+A list of all organizations for **every** year.
+
+#### Example
+`curl -X GET http://api-yagcil.rhcloud.com/organization/all`
+```js
+[
+    {
+        "year": 2014,
+        "orgs": [
+            {
+                "fullName": "Apertium", 
+                "name": "apertium", 
+                "year": 2014
+            }, 
+            {
+                "fullName": "BRL-CAD", 
+                "name": "brlcad", 
+                "year": 2014
+            }, 
+            {
+                "fullName": "Copyleft Games", 
+                "name": "copyleftgames", 
+                "year": 2014
+            }, 
+            /*...*/
 ]
 ```
 
