@@ -7,7 +7,8 @@ This document contains information about usage of yagcil-server API.
 * [/organization](#organization) - List all organizations
 * [/organization/all](#organizationall) - List all organizations for **every** year
 * [/organization/{name}/{year}](#organizationnameyear) - Get organization's data
-* [/organization/{name}/{year}/rank](#organizationnameyearrank) - Get ranking for specified organization
+* [/organization/{name}/{year}/rank](#organizationnameyearrank) - Get ranking for a specified organization
+* [/organization/{name}/{year}/stats](#organizationnameyearstats) - Get organization stats
 * [/task](#task) - List all tasks
 * [/task/{id}](#taskid) - Get task's data
 
@@ -257,6 +258,38 @@ Ranking for given organization. Use 'all' for the **name** to get ranking for th
     }
     /*...*/
 ]
+```
+
+## /organization/{name}/{year}/stats
+Get organization stats
+
+#### Methods allowed
+* GET
+
+#### URL params
+| param | type | required | description |
+| --------- | -------- | --------| ---------------- |
+| name | string | yes | Org's short name, for instance: *sugarlabs*, use **all* to get stats for all orgs |
+| year | int | yes | The year which was the org in | 
+
+#### Query params
+none
+
+#### Result
+Organization stats
+
+#### Example
+`curl -X GET http://api-yagcil.rhcloud.com/organization/all/2014/stats`
+```json
+{
+    "categories": {
+        "Code": 1676, 
+        "Documentation/Training": 1189, 
+        "Outreach/Research": 968, 
+        "Quality Assurance": 386, 
+        "User Interface": 607
+    }
+}
 ```
 
 ## /task
