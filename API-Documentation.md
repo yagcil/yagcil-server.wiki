@@ -6,9 +6,9 @@ This document contains information about usage of yagcil-server API.
 * [/config] (#config) - Get yagcil config
 * [/organization](#organization) - List all organizations
 * [/organization/all](#organizationall) - List all organizations for **every** year
-* [/organization/{name}/{year}](#organizationnameyear) - Get organization's data
-* [/organization/{name}/{year}/rank](#organizationnameyearrank) - Get ranking for a specified organization
-* [/organization/{name}/{year}/stats](#organizationnameyearstats) - Get organization stats
+* [/organization/{year}{/name}](#organizationyearname) - Get organization's data
+* [/organization/{year}{/name}/rank](#organizationyearnamerank) - Get ranking for a specified organization
+* [/organization/{year}{/name}/stats](#organizationyearnamestats) - Get organization stats
 * [/student/{name}/{year}{/org_name}](#studentnameyearorg_name) - Get student's data
 * [/task](#task) - List all tasks
 * [/task/{id}](#taskid) - Get task's data
@@ -223,8 +223,8 @@ Organization's data
 }
 ```
 
-## /organization/{name}/{year}/rank
-Get ranking for a particular organization
+## /organization/{year}{/name}/rank
+Get ranking for a particular organization (or for the whole contest)
 
 #### Methods allowed
 * GET
@@ -232,17 +232,17 @@ Get ranking for a particular organization
 #### URL params
 | param | type | required | description |
 | --------- | -------- | --------| ---------------- |
-| name | string | yes | Org's short name, for instance: *sugarlabs* |
 | year | int | yes | The year which was the org in | 
+| name | string | no | Org's short name, for instance: *sugarlabs*, if not set, ranking for the whole contest is returned |
 
 #### Query params
 none
 
 #### Result
-Ranking for given organization. Use 'all' for the **name** to get ranking for the whole contest.
+Ranking for given organization (or the whole contest if **name** is not set)
 
 #### Example
-`curl -X GET http://api-yagcil.rhcloud.com/organization/all/2014/rank`
+`curl -X GET http://api-yagcil.rhcloud.com/organization/2014/rank`
 ```js
 [
     {
@@ -261,8 +261,8 @@ Ranking for given organization. Use 'all' for the **name** to get ranking for th
 ]
 ```
 
-## /organization/{name}/{year}/stats
-Get organization stats
+## /organization/{year}{/name}/stats
+Get stats for organization (or the whole contest)
 
 #### Methods allowed
 * GET
@@ -270,17 +270,17 @@ Get organization stats
 #### URL params
 | param | type | required | description |
 | --------- | -------- | --------| ---------------- |
-| name | string | yes | Org's short name, for instance: *sugarlabs*, use **all* to get stats for all orgs |
-| year | int | yes | The year which was the org in | 
+| year | int | yes | The year which was the org in |
+| name | string | no | Org's short name, for instance: *sugarlabs*, if not set, stats for the whole contest will be returned | 
 
 #### Query params
 none
 
 #### Result
-Organization stats
+Stats for organization (or the whole contest if **name** is not set)
 
 #### Example
-`curl -X GET http://api-yagcil.rhcloud.com/organization/all/2014/stats`
+`curl -X GET http://api-yagcil.rhcloud.com/organization/2014/stats`
 ```json
 {
     "categories": {
