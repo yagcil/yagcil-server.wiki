@@ -9,6 +9,7 @@ This document contains information about usage of yagcil-server API.
 * [/organization/{name}/{year}](#organizationnameyear) - Get organization's data
 * [/organization/{name}/{year}/rank](#organizationnameyearrank) - Get ranking for a specified organization
 * [/organization/{name}/{year}/stats](#organizationnameyearstats) - Get organization stats
+* [/student/{name}/{year}{/org_name}](#studentnameyearorg_name) - Get student's data
 * [/task](#task) - List all tasks
 * [/task/{id}](#taskid) - Get task's data
 
@@ -289,6 +290,53 @@ Organization stats
         "Quality Assurance": 386, 
         "User Interface": 607
     }
+}
+```
+
+## /student/{name}/{year}{/org_name}
+Get student's data
+
+#### Methods allowed
+* GET
+
+#### URL params
+| param | type | required | description |
+| --------- | -------- | --------| ---------------- |
+| name | string | yes | Student's name |
+| year | int | yes | The year of GCI |
+| org_name | string | no | Org's short name, for instance: *sugarlabs*. Leave empty to get results for all organizations | 
+
+#### Query params
+none
+
+#### Result
+Student's data (stats, tasks)
+
+#### Example
+`curl -X GET http://api-yagcil.rhcloud.com/student/m4tx/2014`
+```js
+"stats": {
+        "categories": {
+            "Code": 28, 
+            "Documentation/Training": 4, 
+            "Quality Assurance": 2, 
+            "User Interface": 4
+        }
+    }, 
+    "student": "m4tx", 
+    "tasks": [
+        {
+            "categories": [
+                "Code"
+            ], 
+            "id": 4960330912366592, 
+            "orgName": "wikimedia", 
+            "student": "m4tx", 
+            "title": "Improve the internationalisation/localisation of MediaWiki", 
+            "year": 2014
+        }, 
+        /*...*/
+    ]
 }
 ```
 
