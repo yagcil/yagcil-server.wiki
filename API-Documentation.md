@@ -315,15 +315,16 @@ Student's data (stats, tasks)
 #### Example
 `curl -X GET http://api-yagcil.rhcloud.com/student/m4tx/2014`
 ```js
-"stats": {
-        "categories": {
-            "Code": 28, 
-            "Documentation/Training": 4, 
-            "Quality Assurance": 2, 
-            "User Interface": 4
-        }
-    }, 
-    "student": "m4tx", 
+{
+    "student": "m4tx",
+    "stats": {
+            "categories": {
+                "Code": 28, 
+                "Documentation/Training": 4, 
+                "Quality Assurance": 2, 
+                "User Interface": 4
+            }
+        }, 
     "tasks": [
         {
             "categories": [
